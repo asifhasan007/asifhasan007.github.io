@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md Asif Hasan | Software Engineer (AI & Automation)</title>
+<meta property="og:title" content="Md Asif Hasan | Software Engineer (AI & Automation)">
+<meta property="og:description" content="RAG systems, LLM applications and Python backends, backed by evaluations and benchmarks. Seeking a Summer 2027 co-op.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://asifhasan007.github.io/">
+<meta name="description" content="Md Asif Hasan: MEng Software Engineering student at Ontario Tech University. RAG systems, LLM applications, backend engineering and measured results. Seeking a Summer 2027 co-op.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%237c3aed'/><text x='50%25' y='56%25' font-family='Arial' font-size='30' font-weight='700' fill='white' text-anchor='middle' dominant-baseline='middle'>AH</text></svg>">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/plus-jakarta-sans@5/index.min.css">
+<style>
+  :root {
+    --bg: #f8faff; --surface: #ffffff; --text: #0f172a; --muted: #475569; --line: #e2e8f0;
+    --blue: #2563eb; --violet: #7c3aed; --pink: #db2777; --teal: #0891b2;
+    --grad: linear-gradient(135deg, #2563eb 0%, #7c3aed 55%, #db2777 100%);
+    --soft: #eef2ff;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.65 "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  h1, h2, h3, .brand, .role, .btn, .metric b, .logo, .pub .title { font-family: "Plus Jakarta Sans Variable", "Inter Variable", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 8px 12px; border-radius: 8px; z-index: 100; }
+  .skip:focus { left: 8px; }
+
+  /* ---------- nav ---------- */
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.88);
+        backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 62px; }
+  .brand { font-weight: 800; font-size: 18px; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .brand:hover { text-decoration: none; }
+  .menu { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 15px; font-weight: 500; }
+  .menu a { color: var(--muted); }
+  .menu a:hover { color: var(--violet); text-decoration: none; }
+  .menu-btn { display: none; background: none; border: 1.5px solid var(--line); border-radius: 8px; padding: 6px 10px;
+              font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer; }
+
+  /* ---------- hero ---------- */
+  .hero { text-align: center; padding: 64px 0 72px;
+          background:
+            radial-gradient(520px 260px at 80% 0%, rgba(124,58,237,.16), transparent 70%),
+            radial-gradient(520px 260px at 15% 100%, rgba(37,99,235,.14), transparent 70%),
+            linear-gradient(180deg, #ffffff 0%, var(--bg) 100%); }
+  .photo-box { position: relative; width: 168px; height: 168px; margin: 0 auto 22px; }
+  .photo-box::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; background: var(--grad); }
+  .photo-box img, .photo-box .initials { position: relative; width: 100%; height: 100%; border-radius: 50%;
+             object-fit: cover; border: 5px solid #fff; background: #fff; }
+  .photo-box .initials { display: none; align-items: center; justify-content: center; font-size: 54px; font-weight: 800;
+             background: linear-gradient(135deg, #eff6ff, #f5f3ff); color: var(--violet); }
+  .photo-box img { object-position: 50% 12%; }   /* move the photo down inside the circle: lower % = more space above the head */
+  .photo-box.no-photo img { display: none; }
+  .photo-box.no-photo .initials { display: flex; }
+  h1 { font-size: clamp(38px, 6vw, 58px); line-height: 1.05; margin: 0 0 10px; letter-spacing: -.025em; font-weight: 800; }
+  .role { font-size: 20px; font-weight: 700; margin: 0 0 16px; background: var(--grad); -webkit-background-clip: text;
+          background-clip: text; color: transparent; display: inline-block; }
+  .summary { font-size: 18px; color: var(--muted); max-width: 680px; margin: 0 auto 20px; }
+  .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 26px; padding: 0; list-style: none; }
+  .meta li { font-size: 14px; font-weight: 600; color: var(--text); background: #fff; border: 1px solid var(--line);
+             padding: 6px 14px; border-radius: 999px; }
+  .meta li.open { color: #166534; background: #f0fdf4; border-color: #bbf7d0; }
+  .meta li.open::before { content: "\25CF  "; color: #16a34a; }
+  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 15px;
+         border: 1.5px solid var(--line); color: var(--text); background: var(--surface);
+         transition: transform .15s, box-shadow .15s, border-color .15s; }
+  .btn:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--violet); box-shadow: 0 8px 20px rgba(124,58,237,.15); }
+  .btn.primary { background: var(--grad); border: 0; color: #fff; box-shadow: 0 8px 24px rgba(124,58,237,.30); }
+
+  /* ---------- sections ---------- */
+  section { padding: 72px 0; }
+  section.alt { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-size: 32px; margin: 0 0 6px; letter-spacing: -.02em; font-weight: 800; }
+  h2::after { content: ""; display: block; width: 56px; height: 5px; border-radius: 3px; background: var(--grad); margin-top: 10px; }
+  .sub { color: var(--muted); margin: 0 0 32px; }
+  h3 { font-size: 20px; margin: 0; }
+  .stack { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .stack li { font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: var(--soft); color: #3730a3; }
+
+  /* about */
+  .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; align-items: start; }
+  .about-text p { margin: 0 0 16px; font-size: 17px; color: #334155; }
+  .status { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .status h3 { font-size: 16px; margin-bottom: 12px; }
+  .status dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; font-size: 15px; }
+  .status dt { font-weight: 700; color: var(--violet); }
+  .status dd { margin: 0; color: #334155; }
+  .strengths { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+  .strength { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px;
+              border-top: 5px solid var(--blue); }
+  .strength:nth-child(2) { border-top-color: var(--violet); }
+  .strength:nth-child(3) { border-top-color: var(--pink); }
+  .strength:nth-child(4) { border-top-color: var(--teal); }
+  .strength h3 { font-size: 16px; margin-bottom: 6px; }
+  .strength p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+  /* experience timeline */
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before { content: ""; position: absolute; left: 8px; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: var(--grad); }
+  .xp { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px;
+        margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,.05); transition: transform .2s, box-shadow .2s; }
+  .xp:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(124,58,237,.12); }
+  .xp::before { content: ""; position: absolute; left: -31px; top: 30px; width: 19px; height: 19px; border-radius: 50%;
+                background: #fff; border: 4px solid var(--violet); box-sizing: border-box; }
+  .xp-head { display: flex; gap: 16px; align-items: flex-start; }
+  .logo { flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+          color: #fff; font-weight: 800; font-size: 18px; }
+  .logo.l1 { background: linear-gradient(135deg, #2563eb, #60a5fa); }
+  .logo.l2 { background: linear-gradient(135deg, #7c3aed, #c084fc); }
+  .logo.l3 { background: linear-gradient(135deg, #db2777, #f472b6); }
+  .logo.l4 { background: linear-gradient(135deg, #0891b2, #22d3ee); }
+  .logo.l5 { background: linear-gradient(135deg, #16a34a, #4ade80); }
+  .xp-title { flex: 1; }
+  .xp-title .org { color: var(--muted); font-weight: 600; font-size: 15px; }
+  .xp-info { text-align: right; font-size: 13.5px; color: var(--muted); }
+  .when { display: inline-block; font-size: 13px; font-weight: 700; color: var(--blue); background: #eff6ff;
+          padding: 4px 12px; border-radius: 999px; white-space: nowrap; margin-bottom: 4px; }
+  .xp-sum { margin: 16px 0 10px; font-weight: 600; }
+  .xp ul.points { margin: 0; padding-left: 20px; }
+  .xp ul.points li { margin-bottom: 7px; }
+  .xp ul.points b { color: var(--violet); }
+
+  /* projects */
+  .card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+          padding: 28px; margin-bottom: 24px; overflow: hidden; box-shadow: 0 4px 14px rgba(15,23,42,.05);
+          transition: transform .2s, box-shadow .2s; }
+  .card::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 5px; background: var(--grad); }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(37,99,235,.14); }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .card-links a { font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 8px; background: var(--soft); }
+  .card-links a:hover { text-decoration: none; background: #dbeafe; }
+  .card > .stack { margin-bottom: 16px; }
+  .card p { margin: 0 0 14px; color: var(--muted); }
+  .card ul.points { margin: 0; padding-left: 20px; }
+  .card ul.points li { margin-bottom: 8px; }
+  .num { font-weight: 800; color: var(--violet); }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 18px; }
+  .metric { background: linear-gradient(135deg, #eff6ff, #f5f3ff); border: 1px solid #e0e7ff; border-radius: 12px; padding: 12px 14px; }
+  .metric b { display: block; font-size: 24px; line-height: 1.15; font-weight: 800;
+              background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .metric span { display: block; margin-top: 3px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 18px 0 4px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 700; background: #f8fafc; }
+  tr.best td { font-weight: 800; color: var(--blue); background: #eff6ff; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .status-pill { font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: #fef3c7; color: #92400e; }
+  .status-pill::before { content: "\25CF  "; color: #f59e0b; }
+  .card.wip { border-style: dashed; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .skill { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .skill h3 { font-size: 16px; }
+  .skill .stack { margin-top: 10px; }
+  .skill:nth-child(2) .stack li { background: #f5f3ff; color: #5b21b6; }
+  .skill:nth-child(3) .stack li { background: #fdf2f8; color: #9d174d; }
+  .skill:nth-child(4) .stack li { background: #ecfeff; color: #155e75; }
+
+  /* publications */
+  .pubs { margin: 0; padding: 0; list-style: none; counter-reset: pub; }
+  .pub { counter-increment: pub; position: relative; background: var(--surface); border: 1px solid var(--line);
+         border-radius: 16px; padding: 22px 24px 22px 74px; }
+  .pub::before { content: counter(pub); position: absolute; left: 22px; top: 22px; width: 36px; height: 36px; border-radius: 10px;
+                 background: var(--grad); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .pub .title { font-weight: 700; font-size: 17px; margin: 0 0 6px; }
+  .pub .authors, .pub .venue { margin: 0 0 4px; color: var(--muted); font-size: 15px; }
+  .pub .authors b { color: var(--text); }
+  .pub .links { margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .pub .links a { font-size: 14px; font-weight: 700; padding: 5px 12px; border-radius: 8px; background: var(--soft); }
+  .pub .links a:hover { text-decoration: none; background: #dbeafe; }
+
+  /* education */
+  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .edu-item { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+  .edu-item .xp-head { margin-bottom: 12px; }
+  .edu-item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* contact */
+  .contact-box { background: var(--grad); color: #fff; border-radius: 22px; padding: 44px 32px; text-align: center;
+                 box-shadow: 0 20px 50px rgba(124,58,237,.25); }
+  .contact-box h2 { color: #fff; }
+  .contact-box h2::after { background: #fff; margin: 10px auto 0; }
+  .contact-box p { font-size: 18px; opacity: .95; margin: 0 0 24px; }
+  .contact { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .contact .btn { border: 0; }
+  .contact .btn.light { background: #fff; color: var(--violet); }
+  .contact .btn.ghost { background: rgba(255,255,255,.15); color: #fff; border: 1.5px solid rgba(255,255,255,.6); }
+
+  footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; text-align: center; }
+
+  /* gentle reveal on scroll (only when JS runs) */
+  .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+  .js .reveal.shown { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 820px) {
+    .menu-btn { display: block; }
+    .menu { display: none; position: absolute; top: 62px; left: 0; right: 0; background: #fff; flex-direction: column;
+            gap: 0; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(15,23,42,.08); }
+    .menu.open { display: flex; }
+    .menu a { display: block; padding: 12px 24px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .strengths { grid-template-columns: 1fr 1fr; }
+    .skills, .edu { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .hero { padding: 40px 0 56px; }
+    .strengths { grid-template-columns: 1fr; }
+    .xp, .card { padding: 20px; }
+    .xp-head { flex-wrap: wrap; }
+    .xp-info { text-align: left; width: 100%; }
+    .metrics { gap: 8px; }
+    .metric { padding: 10px; }
+    .metric b { font-size: 19px; }
+    .metric span { font-size: 12px; }
+    .pub { padding: 20px; }
+    .pub::before { position: static; margin-bottom: 12px; }
+    .contact-box { padding: 32px 20px; }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Md Asif Hasan</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="wrap">
+      <!-- Put your photo next to this file, named photo.jpg -->
+      <div class="photo-box" id="photo-box">
+        <img src="photo.jpg" alt="Md Asif Hasan" onerror="document.getElementById('photo-box').classList.add('no-photo')">
+        <div class="initials">AH</div>
+      </div>
+      <h1>Md Asif Hasan</h1>
+      <p class="role">Software Engineer &middot; AI &amp; Automation</p>
+      <p class="summary">I build RAG systems, LLM applications and Python backends, and I measure whether they work,
+         with evaluation harnesses and before-and-after benchmarks.</p>
+      <ul class="meta">
+        <li>Ajax, ON (Greater Toronto Area)</li>
+        <li>MEng Software Engineering, Ontario Tech</li>
+        <li class="open">Open to a Summer 2027 co-op</li>
+      </ul>
+      <div class="buttons">
+        <a class="btn primary" href="mailto:hasanasif42@gmail.com">Email me</a>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a class="btn" href="https://linkedin.com/in/asifhasanhere1" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/asifhasan007" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://ieeexplore.ieee.org/document/11504134" target="_blank" rel="noopener">IEEE Paper</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p class="sub">A software engineer who likes proving that things work.</p>
+      <div class="about-grid reveal">
+        <div class="about-text">
+          <p>I'm a software engineer focused on AI and automation, now doing a Master of Engineering in Software Engineering
+             at Ontario Tech University. Before moving to Canada, I trained as an AI/ML engineer at Brain Station 23, then worked as a
+             software engineer at Pondit, building backend services and AI automation and running applied AI workshops.</p>
+          <p>What I enjoy most is the part after the demo works: building a test set, measuring retrieval and answer quality,
+             finding the real bottleneck, and showing the before-and-after numbers. I'm also first author of an IEEE paper on
+             a lightweight deep learning model for chest X-rays.</p>
+        </div>
+        <aside class="status">
+          <h3>Current status</h3>
+          <dl>
+            <dt>Program</dt><dd>MEng Software Engineering Co-op, Ontario Tech (Sep 2026 &ndash; Apr 2028)</dd>
+            <dt>Seeking</dt><dd>Summer 2027 co-op (4 or 8 months) in software, backend or AI engineering</dd>
+            <dt>Location</dt><dd>Ajax, ON, open to the Greater Toronto Area</dd>
+          </dl>
+        </aside>
+      </div>
+      <div class="strengths reveal">
+        <div class="strength"><h3>RAG &amp; LLM apps</h3><p>Hybrid retrieval, reranking, cited answers, agents with LangChain and LangGraph.</p></div>
+        <div class="strength"><h3>Backend engineering</h3><p>Python and Flask services, REST APIs, integrations, Docker, PHP and WordPress.</p></div>
+        <div class="strength"><h3>Evaluation &amp; benchmarking</h3><p>Hit@k, MRR, LLM-as-judge, latency profiling and before-and-after tests.</p></div>
+        <div class="strength"><h3>Automation &amp; teaching</h3><p>n8n and Apify workflows, and applied AI workshops for mixed audiences.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience" class="alt">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="sub">Backend engineering, AI automation and teaching.</p>
+      <div class="timeline">
+
+        <article class="xp reveal">
+          <div class="xp-head">
+            <div class="logo l1">P</div>
+            <div class="xp-title"><h3>Software Engineer</h3><div class="org">Pondit</div></div>
+            <div class="xp-info"><span class="when">2025 &ndash; 2026</span></div>
+          </div>
+          <p class="xp-sum">Backend engineering, AI automation and applied AI training, including an AI-powered lead-generation product.</p>
+          <ul class="points">
+            <li>Built <b>backend services and business logic</b> for web applications in Python, PHP and JavaScript.</li>
+            <li>Developed <b>custom WordPress plugins</b> with REST APIs and database integrations.</li>
+            <li>Integrated <b>third-party APIs</b> and built the backend for a lead-generation product, connected to a separately built frontend.</li>
+            <li>Designed <b>LLM-powered pipelines</b> that extract, process and generate content from web and document data.</li>
+            <li>Built <b>AI agents with LangChain and LangGraph</b>, and Python and JavaScript modules for <b>n8n workflows</b> with <b>Apify APIs</b>.</li>
+            <li>Ran <b>applied AI workshops</b> on LLMs, RAG, autonomous agents and NLP pipelines for technical and nontechnical
+                audiences, and advised on using ChatGPT, Claude, Copilot and Gemini.</li>
+          </ul>
+          <ul class="stack"><li>Python</li><li>PHP</li><li>JavaScript</li><li>WordPress</li><li>REST APIs</li><li>LLMs</li><li>LangChain</li><li>LangGraph</li><li>n8n</li><li>Apify</li></ul>
+        </article>
+
+        <article class="xp reveal">
+          <div class="xp-head">
+            <div class="logo l2">BS</div>
+            <div class="xp-title"><h3>AI/ML Trainee</h3><div class="org">Brain Station 23 PLC</div></div>
+            <div class="xp-info"><span class="when">2025</span></div>
+          </div>
+          <p class="xp-sum">Backend services and document retrieval for AI applications.</p>
+          <ul class="points">
+            <li>Built <b>Python and Flask backend services</b> with REST APIs for a separately built Angular frontend.</li>
+            <li>Built <b>document retrieval with LangChain</b> (semantic chunking, vector search), packaged with Docker.</li>
+          </ul>
+          <ul class="stack"><li>Python</li><li>Flask</li><li>REST APIs</li><li>LangChain</li><li>Docker</li></ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="sub">What I've built, and how I measured it.</p>
+
+      <article class="card reveal">
+        <div class="card-head">
+          <h3>BSmartPDF: question answering over PDFs</h3>
+          <div class="card-links"><a href="https://github.com/asifhasan007/BSmartPDF" target="_blank" rel="noopener">Code</a></div>
+        </div>
+        <ul class="stack"><li>Python</li><li>Flask</li><li>LangChain</li><li>FAISS</li><li>BM25</li><li>FlashRank</li><li>Gemini</li><li>Docker</li></ul>
+        <div class="metrics">
+          <div class="metric"><b>83%</b><span>Hit@5 retrieval on 42 questions</span></div>
+          <div class="metric"><b>26% &rarr; 83%</b><span>answer accuracy after a bug fix</span></div>
+          <div class="metric"><b>24%</b><span>faster responses with caching</span></div>
+        </div>
+        <p>A retrieval-augmented generation (RAG) backend: upload PDFs, ask questions, get answers with citations.
+           It combines meaning-based and keyword search, reranks the results, and uses OCR for scanned files.</p>
+        <ul class="points">
+          <li>Built an evaluation harness with <span class="num">42</span> verified questions over 5 documents.
+              The app's hybrid search with reranking finds the right passage in the top 5 for <span class="num">83%</span> of questions.</li>
+          <li>Found and fixed a bug that misread <span class="num">4 of 5</span> slide decks as scanned files.
+              Answer accuracy on the same questions went from <span class="num">26% to 83%</span>.</li>
+          <li>Cut average response time by <span class="num">24%</span> (4.1 s to 3.1 s) by caching the retrieval chain,
+              with the cache cleared whenever documents change.</li>
+          <li>Showed that answers were correct in <span class="num">34 of 34</span> cases where the right passage was retrieved,
+              so retrieval, not the LLM, is the part to improve next.</li>
+        </ul>
+        <table>
+          <thead><tr><th>Search method</th><th>Hit@5</th><th>MRR@5</th><th>Time per search</th></tr></thead>
+          <tbody>
+            <tr><td>Dense only (FAISS)</td><td>73.8%</td><td>0.547</td><td>13 ms</td></tr>
+            <tr><td>Keyword only (BM25)</td><td>81.0%</td><td>0.624</td><td>0.2 ms</td></tr>
+            <tr><td>Hybrid</td><td>73.8%</td><td>0.651</td><td>12 ms</td></tr>
+            <tr class="best"><td>Hybrid + reranker (used in the app)</td><td>83.3%</td><td>0.657</td><td>135 ms</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Measured on 42 questions, so one question is about 2.4 points.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-head">
+          <h3>AI Quiz Generator</h3>
+          <div class="card-links"><a href="https://github.com/asifhasan007/AI_Quiz_generator" target="_blank" rel="noopener">Code</a></div>
+        </div>
+        <ul class="stack"><li>Python</li><li>Flask</li><li>Hugging Face Transformers</li><li>Whisper</li><li>Gemini</li><li>Docker</li></ul>
+        <div class="metrics">
+          <div class="metric"><b>33%</b><span>faster generation per document</span></div>
+          <div class="metric"><b>29x</b><span>faster with direct LLM generation</span></div>
+          <div class="metric"><b>100%</b><span>complete, valid quizzes</span></div>
+        </div>
+        <p>Turns PDFs and videos into multiple-choice and true/false quizzes, using Whisper for transcription,
+           local NLP models for key points, and Gemini to write the questions.</p>
+        <ul class="points">
+          <li>Profiled the pipeline and found it reloaded six models on every request. Loading them once cut generation time by
+              <span class="num">33%</span> (46.5 s to 30.9 s per document, 5 documents, 2 runs each).</li>
+          <li>Benchmarked the key-point pipeline against sending the text straight to the LLM: direct generation was
+              <span class="num">29x faster</span> (1.6 s vs 47.9 s) with equal answer correctness on 40 reviewed questions.</li>
+          <li>Found that an LLM grading its own questions gave every one full marks, so used an independent second-model review instead.</li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-head">
+          <h3>ChestAidNet: lightweight CNN for chest X-rays</h3>
+          <div class="card-links"><a href="https://ieeexplore.ieee.org/document/11504134" target="_blank" rel="noopener">IEEE paper</a></div>
+        </div>
+        <ul class="stack"><li>TensorFlow</li><li>Keras</li><li>Computer vision</li><li>Grad-CAM</li></ul>
+        <div class="metrics">
+          <div class="metric"><b>5.09M</b><span>parameters</span></div>
+          <div class="metric"><b>78%</b><span>smaller than ResNet-50</span></div>
+          <div class="metric"><b>40.70 ms</b><span>per image</span></div>
+        </div>
+        <p>A compact CNN with attention and residual blocks for 15-class chest X-ray classification on NIH ChestX-ray14,
+           built for my undergraduate thesis and published as a first-author IEEE paper.</p>
+      </article>
+
+      <article class="card wip reveal">
+        <div class="card-head">
+          <h3>ReviewForge: AI code review and bug detection</h3>
+          <span class="status-pill">Up next</span>
+        </div>
+        <ul class="stack"><li>Python</li><li>LLMs</li><li>Static analysis</li><li>GitHub Actions</li></ul>
+        <p style="margin-top:16px">My next project: a reviewer for GitHub pull requests that combines static analysis with an LLM to flag likely bugs
+           and explain them as review comments. I'll measure how many real bugs it catches and how many false alarms it raises,
+           and share the code once the first version works.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills" class="alt">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="sub">What I use day to day.</p>
+      <div class="skills reveal">
+        <div class="skill"><h3>Languages</h3>
+          <ul class="stack"><li>Python</li><li>JavaScript</li><li>PHP</li><li>SQL</li><li>C</li></ul></div>
+        <div class="skill"><h3>AI and LLMs</h3>
+          <ul class="stack"><li>RAG</li><li>LangChain</li><li>LangGraph</li><li>AI agents</li><li>Hugging Face Transformers</li><li>Whisper</li><li>Gemini API</li><li>TensorFlow</li><li>Keras</li></ul></div>
+        <div class="skill"><h3>Retrieval and evaluation</h3>
+          <ul class="stack"><li>FAISS</li><li>BM25</li><li>Reranking</li><li>Hit@k</li><li>MRR</li><li>LLM-as-judge</li><li>Benchmarking</li></ul></div>
+        <div class="skill"><h3>Backend and tools</h3>
+          <ul class="stack"><li>Flask</li><li>REST APIs</li><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li><li>Docker</li><li>Git</li><li>n8n</li><li>Apify</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PUBLICATIONS ================= -->
+  <section id="publications">
+    <div class="wrap">
+      <h2>Publications</h2>
+      <p class="sub">Peer-reviewed research.</p>
+      <ol class="pubs reveal">
+        <li class="pub">
+          <p class="title">ChestAidNet: Leveraging Lightweight CNN to Detect Chest Diseases from Radiology Images</p>
+          <p class="authors"><b>M. A. Hasan</b>, M. Fahim, A. P. Turja, R. Siddiki, D. Z. Karim</p>
+          <p class="venue">2025 IEEE International Conference on Biomedical Engineering, Computer and Information Technology for Health (BECITHCON), Dhaka</p>
+          <div class="links">
+            <a href="https://ieeexplore.ieee.org/document/11504134" target="_blank" rel="noopener">IEEE Xplore</a>
+            <a href="https://dspace.bracu.ac.bd/items/a0db023f-cfbf-465a-8172-9dcd5a364c45" target="_blank" rel="noopener">Thesis (BRAC University)</a>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section id="education" class="alt">
+    <div class="wrap">
+      <h2>Education</h2>
+      <p class="sub">Software engineering, built on computer science.</p>
+      <div class="edu reveal">
+        <div class="edu-item">
+          <div class="xp-head">
+            <div class="logo l4">OT</div>
+            <div class="xp-title"><h3>Ontario Tech University</h3><div class="org">Master of Engineering (MEng), Software Engineering Co-op</div></div>
+          </div>
+          <p><span class="when">Sep 2026 &ndash; Apr 2028 (expected)</span><br>Oshawa, ON. Co-op program, with a work term planned for Summer 2027.</p>
+        </div>
+        <div class="edu-item">
+          <div class="xp-head">
+            <div class="logo l5">BU</div>
+            <div class="xp-title"><h3>BRAC University</h3><div class="org">B.Sc. in Computer Science and Engineering</div></div>
+          </div>
+          <p><span class="when">Jun 2022 &ndash; Aug 2025</span><br>Dhaka, Bangladesh. CGPA 3.57/4.00. Thesis published at IEEE BECITHCON 2025.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <h2>Let's talk</h2>
+        <p>Looking for a Summer 2027 co-op in software, backend or AI engineering. I'd be glad to hear from you.</p>
+        <div class="contact">
+          <a class="btn light" href="mailto:hasanasif42@gmail.com">hasanasif42@gmail.com</a>
+          <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a class="btn ghost" href="https://linkedin.com/in/asifhasanhere1" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="https://github.com/asifhasan007" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Md Asif Hasan &middot; Last updated December 2026</div>
+</footer>
+
+<script>
+  // mobile menu
+  const btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  btn.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open'); btn.setAttribute('aria-expanded', false);
+  }));
+  // reveal on scroll
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add('shown'));
+  }
+</script>
+</body>
+</html>
